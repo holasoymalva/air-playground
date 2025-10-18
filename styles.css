@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #fafafa;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    min-height: 100vh;
+}
+
+/* Header con controles en el top */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.title-section h1 {
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: #2c3e50;
+    letter-spacing: 1px;
+}
+
+.control-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #333;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+    font-family: inherit;
+}
+
+.control-btn:hover:not(:disabled) {
+    background-color: #f5f5f5;
+    border-color: #bbb;
+}
+
+.control-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f9f9f9;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#volumeSlider {
+    width: 80px;
+    height: 2px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+#volumeSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #666;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+#volumeSlider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #666;
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
+}
+
+#volumeValue {
+    font-size: 0.8rem;
+    color: #666;
+    min-width: 30px;
+}
+
+#scaleSelect {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #333;
+    font-size: 0.9rem;
+    border-radius: 2px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#scaleSelect:focus {
+    outline: none;
+    border-color: #999;
+}
+
+/* Video container - ocupa casi todo el ancho */
+.video-container {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#input_video {
+    display: none;
+}
+
+#output_canvas {
+    width: 95%;
+    max-width: 95%;
+    height: auto;
+    border: 1px solid #e0e0e0;
+    background-color: #fafafa;
+}
+
+/* Barra de estado minimalista */
+.status-bar {
+    padding: 15px 20px;
+    background: #f8f8f8;
+    border-top: 1px solid #ddd;
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-label {
+    font-weight: 600;
+    color: #555;
+}
+
+#current-notes, #hands-detected {
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+#noteDisplay {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    color: #555;
+    background-color: #f8f8f8;
+    padding: 10px 20px;
+    border: 1px solid #e0e0e0;
+    display: inline-block;
+    min-width: 200px;
+    border-radius: 2px;
+}
+
+#noteDisplay.note-active {
+    background-color: #f0f0f0;
+    border-color: #ccc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .top-controls {
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+    
+    .title-section {
+        text-align: center;
+    }
+    
+    .control-bar {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .title-section h1 {
+        font-size: 1.5rem;
+    }
+    
+    #output_canvas {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .control-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .volume-control {
+        justify-content: center;
+    }
+    
+    #volumeSlider {
+        width: 120px;
+    }
+}
+
+/* Animación sutil para las notas activas */
+@keyframes subtlePulse {
+    0%, 100% { 
+        background-color: #f8f8f8; 
+    }
+    50% { 
+        background-color: #f0f0f0; 
+    }
+}
+
+.note-active {
+    animation: subtlePulse 0.8s ease-in-out;
+}
